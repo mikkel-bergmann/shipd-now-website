@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --font-sans: var(--font-space-grotesk);
+}
+
+/* Default values mirror the neon theme so the page renders correctly even if
+   the `data-theme` attribute is missing (before the bootstrap script runs, or
+   with JavaScript disabled). */
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+  --muted-foreground: #8aa0b5;
+  --border: rgb(255 255 255 / 0.08);
+
+  --accent: #00e5ff;
+
+  --header-bg: rgb(5 5 5 / 0.6);
+  --header-border: rgb(255 255 255 / 0.08);
+
+  --chip-border: rgb(255 255 255 / 0.14);
+  --chip-border-strong: rgb(0 229 255 / 0.6);
+  --chip-bg: rgb(255 255 255 / 0.03);
+  --chip-text: #c7d2db;
+
+  --button-bg: rgb(255 255 255 / 0.04);
+  --button-border: rgb(255 255 255 / 0.12);
+  --button-text: #ffffff;
+  --button-hover-bg: rgb(255 255 255 / 0.08);
+
+  --primary-bg: #ffffff;
+  --primary-text: #050505;
+  --primary-hover-bg: #e6e6e6;
+
+  --card-bg: rgb(255 255 255 / 0.03);
+  --card-border: rgb(255 255 255 / 0.08);
+  --card-border-hover: rgb(0 229 255 / 0.4);
+
+  --link: rgb(255 255 255 / 0.7);
+  --link-hover: #ffffff;
+  --byline-text: #8aa0b5;
+
+  --popover-bg: rgb(10 10 10 / 0.95);
+  --popover-item-text: #e2e8f0;
+
+  --heading-from: #ffffff;
+  --heading-to: #a1a1aa;
+
+  --content-max-width: 1100px;
+  --font-sans: var(--font-space-grotesk);
+
+  /* Backdrop tuning (overridden per theme) */
+  --orb-opacity: 0.45;
+  --orb-blur: 80px;
+  --noise-opacity: 0.04;
+}
+
+[data-theme="neon"] {
+  --background: #050505;
+  --foreground: #ffffff;
+  --muted-foreground: #8aa0b5;
+  --border: rgb(255 255 255 / 0.08);
+
+  --header-bg: rgb(5 5 5 / 0.6);
+  --header-border: rgb(255 255 255 / 0.08);
+
+  --chip-border: rgb(255 255 255 / 0.14);
+  --chip-border-strong: rgb(0 229 255 / 0.6);
+  --chip-bg: rgb(255 255 255 / 0.03);
+  --chip-text: #c7d2db;
+
+  --button-bg: rgb(255 255 255 / 0.04);
+  --button-border: rgb(255 255 255 / 0.12);
+  --button-text: #ffffff;
+  --button-hover-bg: rgb(255 255 255 / 0.08);
+
+  --primary-bg: #ffffff;
+  --primary-text: #050505;
+  --primary-hover-bg: #e6e6e6;
+
+  --card-bg: rgb(255 255 255 / 0.03);
+  --card-border: rgb(255 255 255 / 0.08);
+  --card-border-hover: rgb(0 229 255 / 0.4);
+
+  --link: rgb(255 255 255 / 0.7);
+  --link-hover: #ffffff;
+  --byline-text: #8aa0b5;
+
+  --popover-bg: rgb(10 10 10 / 0.95);
+  --popover-item-text: #e2e8f0;
+
+  --heading-from: #ffffff;
+  --heading-to: #a1a1aa;
+
+  --orb-opacity: 0.45;
+  --orb-blur: 80px;
+  --noise-opacity: 0.04;
+}
+
+[data-theme="light"] {
+  --background: #f6f7fb;
+  --foreground: #0b1220;
+  --muted-foreground: #51607a;
+  --border: rgb(11 18 32 / 0.1);
+
+  --header-bg: rgb(246 247 251 / 0.7);
+  --header-border: rgb(11 18 32 / 0.08);
+
+  --chip-border: rgb(11 18 32 / 0.14);
+  --chip-border-strong: rgb(59 130 246 / 0.6);
+  --chip-bg: rgb(11 18 32 / 0.03);
+  --chip-text: #334155;
+
+  --button-bg: rgb(11 18 32 / 0.04);
+  --button-border: rgb(11 18 32 / 0.12);
+  --button-text: #0b1220;
+  --button-hover-bg: rgb(11 18 32 / 0.08);
+
+  --primary-bg: #0b1220;
+  --primary-text: #ffffff;
+  --primary-hover-bg: #1c2740;
+
+  --card-bg: rgb(255 255 255 / 0.6);
+  --card-border: rgb(11 18 32 / 0.1);
+  --card-border-hover: rgb(59 130 246 / 0.45);
+
+  --link: rgb(11 18 32 / 0.75);
+  --link-hover: #0b1220;
+  --byline-text: #51607a;
+
+  --popover-bg: rgb(255 255 255 / 0.97);
+  --popover-item-text: #0b1220;
+
+  /* Dark text on a light base, not the white->gray gradient. */
+  --heading-from: #0b1220;
+  --heading-to: #334155;
+
+  /* Lower-intensity wash so orbs stay soft and text remains legible. */
+  --orb-opacity: 0.32;
+  --orb-blur: 96px;
+  --noise-opacity: 0.025;
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.015em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+/* Gradient headline helper used by hero / section titles. */
+.heading-gradient {
+  background-image: linear-gradient(
+    180deg,
+    var(--heading-from) 0%,
+    var(--heading-to) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.06em;
+}
+
+/* ----------------------------------------------------------------------------
+   Ambient neon-orb backdrop (ported from the sample)
+   ------------------------------------------------------------------------- */
+
+#ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--background);
+}
+
+/* The dot grid is a CSS mask applied to the orb subtree, so the colored orbs
+   are only visible through the grid points: the dots get the color, not the
+   background. */
+.ambient-mask {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(circle, black 1.5px, transparent 1.5px);
+  -webkit-mask-size: 14px 14px;
+  mask-image: radial-gradient(circle, black 1.5px, transparent 1.5px);
+  mask-size: 14px 14px;
+}
+
+.ambient-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  filter: blur(var(--orb-blur));
+  opacity: var(--orb-opacity);
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  animation: float 20s infinite ease-in-out alternate;
+  will-change: transform;
+}
+
+.orb-1 {
+  width: 60vw;
+  height: 60vw;
+  top: -20vh;
+  left: -10vw;
+  background: radial-gradient(circle, #00e5ff 0%, transparent 70%);
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 50vw;
+  height: 50vw;
+  bottom: -20vh;
+  right: -10vw;
+  background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+  animation-delay: -5s;
+}
+
+.orb-4 {
+  width: 35vw;
+  height: 35vw;
+  top: 40vh;
+  left: 10vw;
+  background: radial-gradient(circle, #ff007a 0%, transparent 70%);
+  animation-delay: -2s;
+  animation-duration: 15s;
+}
+
+.orb-5 {
+  width: 25vw;
+  height: 25vw;
+  bottom: 30vh;
+  right: 20vw;
+  background: radial-gradient(circle, #00fa9a 0%, transparent 70%);
+  animation-delay: -8s;
+  animation-duration: 12s;
+}
+
+#interactive-orb-wrapper {
+  position: absolute;
+  top: 20vh;
+  left: 20vw;
+  width: 50vw;
+  height: 50vw;
+  will-change: transform;
+}
+
+.orb-3 {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #d946ef 0%, transparent 70%);
+  animation-delay: -10s;
+  mix-blend-mode: screen;
+}
+
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: var(--noise-opacity);
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(10vw, -10vh) scale(1.1);
+  }
+  66% {
+    transform: translate(-5vw, 15vh) scale(0.9);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb {
+    animation: none !important;
+  }
+}

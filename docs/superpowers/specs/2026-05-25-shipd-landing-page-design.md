@@ -62,9 +62,19 @@ Ported in spirit from the source's cyberwave/median pattern:
   color `#8aa0b5`.
 
 ### `light` theme
-- Clean light surface (e.g. `#f6f7fb` base, dark text), **no orb backdrop**
-  (`Backdrop: null`, exactly like the source's median theme).
-- Same Space Grotesk type; tokens swapped via `[data-theme="light"]` CSS block.
+- Light surface (e.g. `#f6f7fb` base, dark text), **same animated orb backdrop**
+  as neon (the user wants the colour animation in both themes). The backdrop
+  component is shared; only the base background + text tokens swap via the
+  `[data-theme="light"]` CSS block.
+- The orb container's opacity / blur (and the dot-mask + noise overlay) are tuned
+  per theme via CSS variables so the neon orbs read as a soft, lower-intensity
+  wash on the light base while keeping body text legible. Headings/body still use
+  the dark-text light-theme tokens, not the white->gray gradient.
+- Same Space Grotesk type throughout.
+
+Because both themes use the backdrop, `lib/themes/light.ts` sets the same
+`Backdrop` component as `neon` (not `null`); the visual difference comes from
+the CSS-variable token swap, not from removing the orbs.
 
 ### Fonts
 - **Space Grotesk** loaded via `next/font/google` (weights 300-700), exposed as
@@ -145,5 +155,5 @@ presentational and copy is easy to edit.
 
 - `npm run dev` (or pnpm) serves locally; `npm run build` produces `out/`.
 - Verify: dev server renders, theme toggle switches neon<->light and persists,
-  orb backdrop animates and tracks the cursor in neon mode and is absent in
-  light mode, `next build` static export succeeds, `tsc --noEmit` is clean.
+  orb backdrop animates and tracks the cursor in both themes (softer wash on the
+  light base), `next build` static export succeeds, `tsc --noEmit` is clean.
