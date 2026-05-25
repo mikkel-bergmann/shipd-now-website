@@ -188,7 +188,13 @@ h4 {
   z-index: -10;
   overflow: hidden;
   pointer-events: none;
-  background: var(--background);
+  /* Subtle top-left -> bottom-right wash derived from the active theme's base:
+     start 25% darker (mixed toward black), end 25% brighter (toward white). */
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--background) 75%, black) 0%,
+    color-mix(in srgb, var(--background) 75%, white) 100%
+  );
 }
 
 /* The dot grid is a CSS mask applied to the orb subtree, so the colored orbs
@@ -197,10 +203,18 @@ h4 {
 .ambient-mask {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: radial-gradient(circle, black 1.5px, transparent 1.5px);
-  -webkit-mask-size: 14px 14px;
-  mask-image: radial-gradient(circle, black 1.5px, transparent 1.5px);
-  mask-size: 14px 14px;
+  /* Two layered grids form a staggered (brick) pattern: each layer repeats
+     every 31.5px horizontally and every 63px vertically (i.e. every other
+     row), and the second layer is offset by half a cell (15.75px) horizontally
+     and one row (31.5px) vertically. */
+  -webkit-mask-image: radial-gradient(circle, black 1px, transparent 1px),
+    radial-gradient(circle, black 1px, transparent 1px);
+  -webkit-mask-size: 31.5px 63px, 31.5px 63px;
+  -webkit-mask-position: 0 0, 15.75px 31.5px;
+  mask-image: radial-gradient(circle, black 1px, transparent 1px),
+    radial-gradient(circle, black 1px, transparent 1px);
+  mask-size: 31.5px 63px, 31.5px 63px;
+  mask-position: 0 0, 15.75px 31.5px;
 }
 
 .ambient-container {
